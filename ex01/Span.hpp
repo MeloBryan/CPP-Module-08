@@ -6,7 +6,7 @@
 /*   By: bmelo <bmelo@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 01:24:28 by bmelo             #+#    #+#             */
-/*   Updated: 2026/11/30 02:12:20 by bmelo            ###   ########.fr       */
+/*   Updated: 2026/11/30 19:21:55 by bmelo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 #include <vector>
 #include <algorithm>
 #include <exception>
+#include <iterator>
 
 class Span
 {
@@ -36,7 +37,8 @@ class Span
         template <typename Iterator>
         void addNumber(Iterator begin, Iterator end)
         {
-            if (std::distance(begin, end) + _vec.size() > _max)
+            typename std::iterator_traits<Iterator>::difference_type dist = std::distance(begin, end);
+            if (dist < 0 || static_cast<size_t>(dist) + _vec.size() > _max)
                 throw FullSpanException();
             _vec.insert(_vec.end(), begin, end);
         }

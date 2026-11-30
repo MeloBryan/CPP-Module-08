@@ -6,7 +6,7 @@
 /*   By: bmelo <bmelo@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 15:19:51 by bmelo             #+#    #+#             */
-/*   Updated: 2026/11/23 18:51:52 by bmelo            ###   ########.fr       */
+/*   Updated: 2026/11/30 19:11:09 by bmelo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,9 @@
 
 template <typename T>
 typename T::iterator easyfind(T &container, int num);
+
+template <typename T>
+typename T::const_iterator easyfind(const T &container, int num);
 
 #include "easyfind.tpp"
 

@@ -6,7 +6,7 @@
 /*   By: bmelo <bmelo@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:04:29 by bmelo             #+#    #+#             */
-/*   Updated: 2026/11/30 07:07:32 by bmelo            ###   ########.fr       */
+/*   Updated: 2026/11/30 22:55:15 by bmelo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,12 @@ class MutantStack : public std::stack<T, Container>
         ~MutantStack();
 
         typedef typename Container::iterator iterator;
+        typedef typename Container::const_iterator const_iterator;
 
         iterator begin();
         iterator end();
+        const_iterator begin() const;
+        const_iterator end() const;
 };
 
 #include "MutantStack.tpp"

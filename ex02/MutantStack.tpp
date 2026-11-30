@@ -6,7 +6,7 @@
 /*   By: bmelo <bmelo@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:06:01 by bmelo             #+#    #+#             */
-/*   Updated: 2026/11/30 07:13:30 by bmelo            ###   ########.fr       */
+/*   Updated: 2026/11/30 22:56:52 by bmelo            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,17 @@
 #define MUTANTSTACK_TPP
 
 template <typename T, typename Container>
-MutantStack<T, Container>::MutantStack(){}
+MutantStack<T, Container>::MutantStack() : std::stack<T, Container>()
+{}
 
 template <typename T, typename Container>
-MutantStack<T, Container>::MutantStack(const MutantStack &other) : std::stack<T, Container>(other) {}
+MutantStack<T, Container>::MutantStack(const MutantStack &other) : std::stack<T, Container>(other)
+{}
 
 template <typename T, typename Container>
 MutantStack<T, Container> &MutantStack<T, Container>::operator=(const MutantStack &copy)
 {
-    if (this != copy)
+    if (this != &copy)
         std::stack<T, Container>::operator=(copy);
     return (*this);
 }
@@ -38,6 +40,18 @@ typename MutantStack<T, Container>::iterator MutantStack<T, Container>::begin()
 
 template <typename T, typename Container>
 typename MutantStack<T, Container>::iterator MutantStack<T, Container>::end()
+{
+    return (this->c.end());
+}
+
+template <typename T, typename Container>
+typename MutantStack<T, Container>::const_iterator MutantStack<T, Container>::begin() const
+{
+    return (this->c.begin());
+}
+
+template <typename T, typename Container>
+typename MutantStack<T, Container>::const_iterator MutantStack<T, Container>::end() const
 {
     return (this->c.end());
 }
